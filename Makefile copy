@@ -1,0 +1,62 @@
+.PHONY: help setup train test lint format clean setup-vla explore-vla test-vla run-vjepa viz-vjepa
+
+# Default target
+help:
+	@echo "Available targets:"
+	@echo "  setup    - Install dependencies and setup environment"
+	@echo "  train    - Run the main training script (main.py)"
+	@echo "  test     - Run unit tests with pytest"
+	@echo "  lint     - Run linting checks with ruff"
+	@echo "  format   - Format code with ruff"
+	@echo "  clean    - Remove temporary files and .venv"
+	@echo ""
+	@echo "V-JEPA:"
+	@echo "  run-vjepa  - Run V-JEPA encoder (with shape trace + health check)"
+	@echo "  viz-vjepa  - Run full V-JEPA visualization suite (saves to outputs/)"
+
+setup:
+	uv sync
+
+run-pipeline:
+# 	uv run python ami/data/dataset.py
+	uv run python ami/models/vl_jepa/visual_encoder.py
+# 	uv run python ami/models/vl_jepa/predictor.py
+# 	uv run python ami/models/vl_jepa/expander.py
+# 	uv run python ami/models/vl_jepa/vl_jepa.py
+
+run-vjepa:
+	uv run python ami/models/v_jepa/visual_encoder.py
+
+viz-vjepa:
+	uv run python -m ami.interpretabilty.vjepa_viz --dataset
+
+train:
+	uv run python main.py
+
+test:
+	uv run pytest tests
+
+lint:
+	uv run ruff check .
+
+format:
+	uv run ruff format .
+
+clean:
+	rm -rf .venv
+	find . -type d -name "__pycache__" -exec rm -rf {} +
+	find . -type d -name ".pytest_cache" -exec rm -rf {} +
+	find . -type d -name ".ruff_cache" -exec rm -rf {} +
+	find . -type d -name ".uv" -exec rm -rf {} +
+
+# ─── VLA targets ───
+setup-vla:
+	uv pip install -e ".[vla]"
+
+explore-vla:
+	uv run python ami/vla/explore_lerobot.py
+
+test-vla:
+	uv run python ami/vla/tiny_vla.py
+	uv run python ami/vla/picar_dataset.py
+

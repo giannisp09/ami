@@ -1,0 +1,31 @@
+[project]
+name = "ami"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "torch>=2.10.0",
+    "torchvision>=0.25.0",
+]
+
+[project.optional-dependencies]
+vla = [
+    "transformers>=4.40.0",
+    "opencv-python>=4.8.0",
+    "imageio>=2.31.0",
+    "imageio-ffmpeg",
+    "huggingface-hub>=0.20.0",
+    "safetensors",
+    "sentencepiece",
+]
+# LeRobot pins older torchvision (<0.23) — install in a separate venv:
+#   pip install lerobot
+# Or use Google Colab: pip install lerobot
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ami*"]
